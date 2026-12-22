@@ -12,7 +12,7 @@ Built with **Solidity**, **React**, **TypeScript**, **wagmi** and **viem**, depl
 
 - ✅ View all tips: sender address, message, amount (ETH) and time, read directly from the contract
 - ✅ Smart contract with owner-only withdrawal
-- 🔜 Connect wallet (MetaMask)
+- ✅ Connect wallet (MetaMask)
 - 🔜 Send a tip with a message
 - 🔜 Live updates when someone else sends a tip
 - 🔜 Owner dashboard with withdraw button
@@ -83,7 +83,7 @@ Open `http://localhost:5173` in your browser.
 
 - [x] Smart contract: tip, getTips, owner-only withdraw
 - [x] Tip list
-- [ ] Connect wallet
+- [x] Connect wallet
 - [ ] Tip form (message + ETH amount)
 - [ ] Auto-refresh after sending a tip
 - [ ] Owner withdraw panel
