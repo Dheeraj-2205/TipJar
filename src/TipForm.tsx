@@ -1,7 +1,7 @@
 import {useWriteContract} from "wagmi";
-import {ABI} from "./contract.ts";
 import { sepolia } from "wagmi/chains";
-import { CONTRACT_ADDRESS } from "./contract.ts";
+import { CONTRACT_ADDRESS , ABI} from "./contract.ts";
+import {parseEther} from "viem"
 
 
 function TipForm () {
@@ -10,17 +10,18 @@ function TipForm () {
 
     const handleSubmitEth =(event:React.SubmitEvent<HTMLFormElement>) =>{
         event.preventDefault();
-        const formData = new FormData(event?.currentTarget);
+        const formData = new FormData(event.currentTarget);
 
         const value = formData.get("amount") as string;
         const message = formData.get("message") as string;
+
 
         mutate({
             abi:ABI,
             address : CONTRACT_ADDRESS,
             functionName:"tip",
             args:[message],
-            value: (value),
+            value: parseEther(value),
             chainId : sepolia.id
         })         
     }
@@ -29,8 +30,8 @@ function TipForm () {
         <>
         <div>
             <form className="form-data" onSubmit={handleSubmitEth}>
-                <input name= "amount" type="number" placeholder="Send Eth..." />
-                <input name = "message" type="text" placeholder= "Message..." />
+                <input step="any" name= "amount" type="number" placeholder="Send Eth..." required min={0}/>
+                <input name = "message" type="text" placeholder= "Message..." required/>
                 <button type="submit">Submit</button>
             </form>
         </div>
